@@ -1,11 +1,12 @@
-import pytest
-import pytest_asyncio
-from binance.client import Client
-from binance.async_client import AsyncClient
-import os
 import asyncio
 import logging
+import os
 
+import pytest
+import pytest_asyncio
+
+from binance.async_client import AsyncClient
+from binance.client import Client
 from binance.ws.streams import ThreadedWebsocketManager
 
 proxies = {}
