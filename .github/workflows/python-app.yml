@@ -19,7 +19,9 @@ jobs:
       with:
         python-version: '3.9'
     - name: Install Ruff
-      run: pip install ruff
+      # Keep lint results reproducible. New Ruff releases can add preview rules,
+      # which previously broke CI without any repository changes.
+      run: pip install ruff==0.14.5
     - name: Lint code with Ruff
       run: ruff check --output-format=github --target-version=py39 .
     - name: Check code formatting with Ruff
