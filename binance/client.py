@@ -633,6 +633,7 @@ class Client(BaseClient):
                 # then we just move forward hour by hour until we find at least one
                 # trade or reach present moment
                 while True:
+                    assert start_ts is not None
                     end_ts = start_ts + (60 * 60 * 1000)
                     trades = self.get_aggregate_trades(
                         symbol=symbol, startTime=start_ts, endTime=end_ts
@@ -7933,13 +7934,15 @@ class Client(BaseClient):
 
         """
         if params.get("orderidlist"):
-            params["orderidlist"] = quote(
-                convert_list_to_json_array(params["orderidlist"])
-            )
+            order_ids = convert_list_to_json_array(params["orderidlist"])
+            assert order_ids is not None
+            params["orderidlist"] = quote(order_ids)
         if params.get("origclientorderidlist"):
-            params["origclientorderidlist"] = quote(
-                convert_list_to_json_array(params["origclientorderidlist"])
+            client_order_ids = convert_list_to_json_array(
+                params["origclientorderidlist"]
             )
+            assert client_order_ids is not None
+            params["origclientorderidlist"] = quote(client_order_ids)
         return self._request_futures_api(
             "delete", "batchOrders", True, force_params=True, data=params
         )
@@ -8452,13 +8455,15 @@ class Client(BaseClient):
 
         """
         if params.get("orderidlist"):
-            params["orderidlist"] = quote(
-                convert_list_to_json_array(params["orderidlist"])
-            )
+            order_ids = convert_list_to_json_array(params["orderidlist"])
+            assert order_ids is not None
+            params["orderidlist"] = quote(order_ids)
         if params.get("origclientOrderidlist"):
-            params["origclientorderidlist"] = quote(
-                convert_list_to_json_array(params["origclientorderidlist"])
+            client_order_ids = convert_list_to_json_array(
+                params["origclientorderidlist"]
             )
+            assert client_order_ids is not None
+            params["origclientorderidlist"] = quote(client_order_ids)
         return self._request_futures_coin_api(
             "delete", "batchOrders", True, data=params
         )
